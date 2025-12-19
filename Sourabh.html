@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Sourabh Sir</title>
+    <style>
+        /* General Reset and Font Imports */
+        @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* Prevent scrolling */
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- PAGE 1: GALAXY WELCOME --- */
+        #page1 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            cursor: pointer;
+        }
+
+        /* Stars Animation using CSS */
+        .stars {
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow: 1744px 122px #FFF , 134px 1321px #FFF , 92px 859px #FFF, 1920px 400px #FFF, 500px 500px #FFF, 1200px 900px #FFF;
+            animation: animStar 50s linear infinite;
+        }
+        
+        .stars:after {
+            content: " ";
+            position: absolute;
+            top: 2000px;
+            width: 1px;
+            height: 1px;
+            background: transparent;
+            box-shadow: 1744px 122px #FFF , 134px 1321px #FFF , 92px 859px #FFF, 1920px 400px #FFF, 500px 500px #FFF, 1200px 900px #FFF;
+        }
+
+        @keyframes animStar {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-2000px); }
+        }
+
+        .welcome-text {
+            color: #fff;
+            font-size: 3rem;
+            text-align: center;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #00e6e6, 0 0 20px #00e6e6, 0 0 40px #00e6e6;
+            animation: glow 2s ease-in-out infinite alternate;
+            padding: 20px;
+        }
+
+        .tap-text {
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 1.2rem;
+            animation: blink 1.5s infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #00e6e6; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #0077ff; }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.95); }
+        }
+
+        /* --- PAGE 2: MATHS GREETING --- */
+        #page2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Chalkboard Green Background */
+            background-color: #1e3b28;
+            background-image: 
+                radial-gradient(#294d35 15%, transparent 16%),
+                radial-gradient(#294d35 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+            opacity: 0; /* Hidden initially */
+            pointer-events: none;
+            transition: opacity 1s ease-in-out;
+            font-family: 'Patrick Hand', 'Comic Sans MS', cursive; /* Playful font */
+            color: #f0f0f0;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card h1 {
+            color: #FFD700; /* Chalk Yellow */
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed rgba(255, 255, 255, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .highlight {
+            color: #8be9fd;
+            font-weight: bold;
+        }
+
+        .tiny-note {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Floating Math Symbols */
+        .symbol {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.15);
+            font-weight: bold;
+            font-family: serif;
+            animation: floatMath 6s infinite ease-in-out;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Symbol Positions */
+        .s1 { top: 10%; left: 10%; font-size: 3rem; animation-delay: 0s; }
+        .s2 { bottom: 15%; right: 10%; font-size: 4rem; animation-delay: 2s; }
+        .s3 { top: 20%; right: 15%; font-size: 2.5rem; animation-delay: 1s; }
+        .s4 { bottom: 10%; left: 15%; font-size: 3.5rem; animation-delay: 3s; }
+        .s5 { top: 50%; left: 5%; font-size: 2rem; animation-delay: 4s; }
+
+        @keyframes floatMath {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* --- CLASS UTILITIES --- */
+        .hidden {
+            display: none;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .welcome-text { font-size: 2rem; }
+            .card h1 { font-size: 1.5rem; }
+            .card p { font-size: 1rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="page1" onclick="openGreeting()">
+        <div class="stars"></div>
+        <div class="welcome-text">
+            Welcome<br>Sourabh Sir
+        </div>
+        <div class="tap-text">
+            ( Tap to See )
+        </div>
+    </div>
+
+    <div id="page2">
+        <div class="symbol s1">π</div>
+        <div class="symbol s2">√x</div>
+        <div class="symbol s3">∑</div>
+        <div class="symbol s4">∫</div>
+        <div class="symbol s5">E=mc²</div>
+
+        <div class="card">
+            <h1>Warm Greetings to Our New Class Teacher</h1>
+            
+            <p>Welcome, <span class="highlight">Sourabh Sir!</span></p>
+            
+            <p>We are very happy to have you as our new class teacher. Your passion for <span class="highlight">Mathematics</span> inspires us to think logically and creatively.</p>
+            
+            <p>We look forward to learning concepts, solving problems, and enjoying maths under your guidance.</p>
+            
+            <p>We believe your teaching will make Mathematics interesting, clear, and enjoyable for everyone.</p>
+            
+            <p style="margin-top: 15px; font-weight: bold;">Welcome to our class! 🎓</p>
+
+            <div class="tiny-note">New responsibility</div>
+        </div>
+    </div>
+
+    <script>
+        function openGreeting() {
+            const page1 = document.getElementById('page1');
+            const page2 = document.getElementById('page2');
+
+            // Animation logic
+            page1.style.opacity = '0';
+            page1.style.transform = 'scale(1.1)'; // Slight zoom out effect
+            
+            setTimeout(() => {
+                page1.style.display = 'none'; // Remove page 1
+                
+                page2.style.opacity = '1'; // Show page 2
+                page2.style.pointerEvents = 'auto'; // Enable interaction if needed
+            }, 1000); // Wait for transition to finish
+        }
+    </script>
+
+</body>
+</html>
